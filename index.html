@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#24131f">
+<title>SECRETO 21 · Verdad o reto</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<main class="app">
+  <header><div class="moon">✦</div><p class="eyebrow">UNA PARTIDA PRIVADA PARA DOS</p><h1>SECRETO <span>21</span></h1><p class="sub">Lo que se elige… se revela.</p></header>
+  <section id="entry" class="panel">
+    <label>Tu nombre<input id="name" maxlength="24" placeholder="¿Cómo te llamas?"></label>
+    <label class="check"><input type="checkbox" id="adult"> Confirmo que tengo 18 años o más.</label>
+    <div class="actions"><button id="create" class="primary">Crear sala privada</button></div>
+    <div class="join"><input id="roomCode" maxlength="8" placeholder="CÓDIGO DE SALA"><button id="join" class="secondary">Unirme</button></div>
+    <p class="hint">Comparte el código o el enlace de esta página por WhatsApp.</p>
+  </section>
+
+  <section id="lobby" class="panel hidden">
+    <p class="eyebrow">SALA PRIVADA</p><div class="roomline"><strong id="codeDisplay">------</strong><button id="copy" class="small">Copiar invitación</button></div>
+    <div id="players" class="players"></div>
+    <div id="deckForm">
+      <h2>Prepara tus secretos</h2><p class="hint">Escribe entre 3 y 10 verdades y entre 3 y 10 retos. El otro jugador no podrá leerlos.</p>
+      <label>Verdades <textarea id="truths" rows="5" placeholder="Una por línea&#10;¿Qué te gustaría confesarme?&#10;¿Qué te pone nervioso/a?"></textarea></label>
+      <label>Retos <textarea id="dares" rows="5" placeholder="Uno por línea&#10;Envíame un audio coqueto&#10;Descríbeme una cita ideal"></textarea></label>
+      <button id="submitDeck" class="primary">Guardar mis preguntas secretas</button>
+    </div>
+    <p id="waiting" class="hint hidden">Tus preguntas están guardadas. Esperando a que la otra persona termine…</p>
+  </section>
+
+  <section id="game" class="panel hidden">
+    <div class="roomline"><span class="eyebrow">NÚMEROS DISPONIBLES</span><span id="counter" class="counter"></span></div>
+    <p id="status" class="hint"></p>
+    <div id="numbers" class="numbers"></div>
+    <div id="revealBox" class="reveal hidden">
+      <p class="eyebrow" id="chosenLabel">NÚMERO ELEGIDO</p><div class="bigNumber" id="chosenNumber"></div>
+      <p class="type" id="chosenType"></p><p class="prompt" id="prompt"></p>
+      <button id="next" class="primary">Siguiente turno</button>
+    </div>
+  </section>
+  <footer>Juego para adultos · Acuerdo, respeto y consentimiento siempre.</footer>
+  <div id="toast" role="status"></div>
+</main>
+<script src="/socket.io/socket.io.js"></script><script src="/app.js"></script>
+</body></html>
